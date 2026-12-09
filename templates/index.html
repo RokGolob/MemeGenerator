@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme generator</title>
+</head>
+<body>
+
+    <h1>Meme Generator</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="image">Izberi sliko:</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <br><br>
+
+        <label for="top_text">Zgornje besedilo:</label>
+        <input type="text" id="top_text" name="top_text">
+
+        <br><br>
+
+        <label for="bottom_text">Spodnje besedilo:</label>
+        <input type="text" id="bottom_text" name="bottom_text">
+
+        <br><br>
+
+        <button type="submit">Generiraj meme</button>
+    </form>
+
+    {% if image %}
+        <h2>Generiran meme:</h2>
+        <img src="{{ url_for('static', filename=image) }}"
+             alt="Generiran meme"
+             style="max-width: 600px;">
+    {% endif %}
+
+</body>
+</html>
